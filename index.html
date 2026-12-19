@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sus Olum Bayram! — Resmî Susma Merkezi</title>
+<style>
+:root{--ink:#171717;--paper:#f6f3ed;--lime:#d8ff3e;--pink:#ff6b8a;--blue:#5d74ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 7vw;border-bottom:1px solid #17171720}
+.logo{font-weight:950;letter-spacing:-1px;font-size:18px}
+.logo span{background:var(--lime);padding:5px 8px;border-radius:7px}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:800;margin-left:22px}
+.hero{min-height:78vh;padding:8vh 7vw 7vh;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden}
+.kicker{font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(58px,10vw,132px);line-height:.84;letter-spacing:-.09em;margin:25px 0}
+h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p{max-width:470px;font-size:18px;line-height:1.55;color:#555}
+.cta{display:inline-block;margin-top:18px;background:var(--ink);color:white;padding:16px 23px;border-radius:999px;text-decoration:none;font-weight:900;box-shadow:5px 5px 0 var(--lime);transition:.2s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--lime)}
+.sticker-wrap{position:relative;display:grid;place-items:center;min-height:380px}
+.sticker{width:min(100%,390px);aspect-ratio:1;border-radius:50%;background:var(--lime);border:3px solid var(--ink);display:grid;place-items:center;transform:rotate(8deg);box-shadow:14px 14px 0 var(--ink);position:relative}
+.sticker strong{text-align:center;font-size:clamp(45px,7vw,80px);line-height:.85;letter-spacing:-.08em}
+.sticker small{display:block;font-size:14px;letter-spacing:2px;margin-top:18px}
+.bubble{position:absolute;right:0;top:7%;background:var(--pink);border:2px solid var(--ink);padding:15px 19px;border-radius:18px;font-weight:950;transform:rotate(9deg)}
+.tape{position:absolute;bottom:8%;left:-2%;background:white;border:2px solid var(--ink);padding:12px 17px;font-weight:900;transform:rotate(-8deg)}
+.marquee{background:var(--ink);color:var(--lime);padding:17px 0;overflow:hidden;white-space:nowrap;font-weight:950;font-size:20px;letter-spacing:2px}
+.marquee span{display:inline-block;animation:move 18s linear infinite}
+@keyframes move{to{transform:translateX(-50%)}}
+section{padding:90px 7vw}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:35px}
+h2{font-size:clamp(38px,6vw,72px);letter-spacing:-.07em;line-height:.9;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1.5px solid var(--ink);border-radius:22px;padding:25px;min-height:220px;box-shadow:5px 5px 0 #171717}
+.card .num{font-size:12px;font-weight:900;color:#777}
+.card h3{font-size:26px;letter-spacing:-1px;margin:30px 0 10px}
+.card p{color:#666;line-height:1.5;margin:0}
+.interactive{background:var(--blue);color:white;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.interactive p{color:#e4e7ff;line-height:1.6;max-width:480px}
+.counter-box{background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:25px;padding:28px;text-align:center;box-shadow:8px 8px 0 var(--ink)}
+.counter{font-size:clamp(65px,10vw,110px);font-weight:1000;letter-spacing:-.09em;line-height:1}
+.counter-box button{border:0;background:var(--ink);color:white;border-radius:999px;padding:15px 23px;font-weight:900;font-size:15px;cursor:pointer;margin-top:18px}
+.counter-box button:active{transform:scale(.96)}
+.counter-box .note{font-size:12px;font-weight:800;margin-top:13px}
+.quote{font-size:clamp(30px,5vw,58px);font-weight:950;letter-spacing:-.06em;line-height:1.05;max-width:900px}
+.quote em{font-style:normal;background:var(--pink);padding:0 8px}
+footer{padding:30px 7vw;background:var(--ink);color:white;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;font-weight:800}
+button{font-family:inherit}
+.mini-btn{margin-top:16px;border:0;background:var(--ink);color:white;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer}
+.mini-btn:hover{background:var(--blue)}
+.game-card{display:flex;flex-direction:column;align-items:flex-start}
+.game-card p{min-height:44px}
+.game-card input[type=range]{width:100%;accent-color:var(--blue);margin:14px 0}
+.meter{width:100%;height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#eee}
+.meter div{height:100%;width:75%;background:var(--pink);transition:width .2s}
+.meter-label{font-size:12px!important;font-weight:800}
+.challenge{background:#ffcf4a;color:var(--ink)}
+.challenge p{color:#39311d}
+.challenge .counter-box{background:white}
+.challenge .counter-box button{background:var(--blue)}
+@media(max-width:760px){
+nav{padding:18px 6vw}
+nav a{margin-left:12px;font-size:11px}
+.hero{grid-template-columns:1fr;padding:65px 6vw 55px}
+.sticker-wrap{min-height:310px}
+.sticker{width:270px}
+.cards{grid-template-columns:1fr}
+.interactive{grid-template-columns:1fr;padding:65px 6vw}
+.section-head{display:block}
+section{padding:65px 6vw}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">BAYRAM<span>™</span></div>
+<div><a href="#rapor">RAPOR</a><a href="#merkez">SUSMA MERKEZİ</a></div>
+</nav>
+
+<main>
+<section class="hero">
+<div>
+<div class="kicker">📢 Önemli duyuru • Bayramiç şubesi</div>
+<h1>SUS OLUM<br><span class="stroke">BAYRAM!</span></h1>
+<p>Ali Salih Bayramiç’in ses seviyesini tatlı tatlı düşürmek için kurulmuş, tamamen mizah amaçlı, son derece ciddi görünen merkez.</p>
+<a class="cta" href="#merkez">SESSİZLİK BAŞLAT ↓</a>
+</div>
+<div class="sticker-wrap">
+<div class="sticker">
+<strong>SUS.<br>OLUM.<br>BAYRAM!
+<small>SESSİZLİK MODU: AÇIK</small>
+</strong>
+</div>
+<div class="bubble">📣 ŞŞŞŞT!</div>
+<div class="tape">BAYRAMİÇ ONAYLI ✓</div>
+</div>
+</section>
+
+<div class="marquee">
+<span> SUS OLUM BAYRAM! ✳ BİRAZ SESSİZLİK ✳ BAYRAMİÇ HATTI ✳ SUS OLUM BAYRAM! ✳ BİRAZ SESSİZLİK ✳ BAYRAMİÇ HATTI ✳ </span>
+</div>
+
+<section id="rapor">
+<div class="section-head">
+<div>
+<div class="kicker">01 / Durum değerlendirmesi</div>
+<h2>SON DURUM<br>NE ALEMDE?</h2>
+</div>
+<div class="kicker">BAYRAMİÇ • 2026</div>
+</div>
+<div class="cards">
+<article class="card">
+<div class="num">01 — SES ANALİZİ</div>
+<h3>Ses seviyesi?</h3>
+<p>Komşu mahallelerden teyit bekleniyor. Ölçüm cihazı kısa süreliğine mola istedi.</p>
+</article>
+<article class="card">
+<div class="num">02 — ÇÖZÜM ÖNERİSİ</div>
+<h3>Bir nefes al.</h3>
+<p>Derin nefes, hafif tebessüm ve konuşmaya başlamadan önce üç saniye bekleme önerilir.</p>
+</article>
+<article class="card">
+<div class="num">03 — SONUÇ</div>
+<h3>Bayram sakin.</h3>
+<p>Hedefimiz susturmak değil; ortama biraz huzur, bolca kahkaha katmak.</p>
+</article>
+</div>
+</section>
+
+<section class="interactive" id="merkez">
+<div>
+<div class="kicker">02 / Acil durum butonu</div>
+<h2>SESSİZLİK<br>PROTOKOLÜ</h2>
+<p>Butona basınca evrene küçük bir sessizlik mesajı gönderilir. Bilimsel değildir, ama komik olma ihtimali yüksektir.</p>
+</div>
+<div class="counter-box">
+<div class="kicker">Bayram’a hatırlatma sayısı</div>
+<div class="counter" id="count">00</div>
+<button id="shush">ŞŞŞT! BİRAZ SESSİZ 😶</button>
+<div class="note" id="message">Sistem hazır. Bayram bekleniyor...</div>
+</div>
+</section>
+
+<section class="extras" id="ekstra">
+<div class="section-head">
+<div>
+<div class="kicker">03 / Eğlence laboratuvarı</div>
+<h2>BAYRAM’A<br>ÖZEL ARAÇLAR</h2>
+</div>
+<div class="kicker">ETKİLEŞİM SERBEST ✳</div>
+</div>
+<div class="cards">
+<article class="card game-card">
+<div class="num">04 — BAHANE MAKİNESİ</div>
+<h3>Niye bağırıyorsun?</h3>
+<p id="excuse">Cevap bekleniyor...</p>
+<button class="mini-btn" id="excuseBtn">BİR BAHANE BUL 🎲</button>
+</article>
+<article class="card game-card">
+<div class="num">05 — SESSİZLİK TESTİ</div>
+<h3>Ses ayarı</h3>
+<p>Bayram’ın hayalî ses seviyesini ayarla.</p>
+<input id="volume" type="range" min="0" max="100" value="75">
+<div class="meter"><div id="meterFill"></div></div>
+<p class="meter-label" id="volumeLabel">Ses seviyesi: 75 / 100 — Biraz fazla coşkulu!</p>
+</article>
+<article class="card game-card">
+<div class="num">06 — GÜNÜN GÖREVİ</div>
+<h3 id="mission">Bir dakika sakin kal.</h3>
+<p id="missionText">Görevi tamamla ve Bayramiç huzur puanı kazan.</p>
+<button class="mini-btn" id="missionBtn">GÖREVİ DEĞİŞTİR 🔄</button>
+</article>
+</div>
+</section>
+
+<section class="interactive challenge">
+<div>
+<div class="kicker">04 / Büyük sessizlik deneyi</div>
+<h2>30 SANİYE<br>ŞŞŞŞT!</h2>
+<p>Bu butona bas ve sessizlik rekorunu dene. Sayaç bitince merkez seni tebrik edecek. (Telefonu sessize alman gerekmiyor 😄)</p>
+</div>
+<div class="counter-box">
+<div class="kicker">Sessizlik geri sayımı</div>
+<div class="counter" id="timer">30</div>
+<button id="timerBtn">BAŞLAT ▶</button>
+<div class="note" id="timerMessage">Hazırsan başlayalım.</div>
+</div>
+</section>
+
+<section>
+<div class="kicker">05 / Merkezin mottosu</div>
+<p class="quote">“Hayat kısa, muhabbet güzel… ama bazen <em>susmak da sanattır.</em>”</p>
+</section>
+</main>
+
+<footer>
+<span>© BAYRAMİÇ SESSİZLİK MERKEZİ — TAMAMEN ŞAKA AMAÇLIDIR.</span>
+<span>SEVGİ, SAYGI VE BİRAZ SESSİZLİK ✳</span>
+</footer>
+
+<script>
+let n=0;
+const messages=[
+"Mesaj iletildi. ŞŞŞŞT!",
+"Bayram, mikrofon sende değil. 😄",
+"Sessizlik seviyesi yükseliyor...",
+"Bir dakika huzur, rica ediyoruz.",
+"Bayramiç hattı sakinleşiyor. ✨",
+"Bu bir tatbikattır. Panik yok!"
+];
+
+document.getElementById("shush").addEventListener("click",()=>{
+ n++;
+ document.getElementById("count").textContent=String(n).padStart(2,"0");
+ document.getElementById("message").textContent=messages[(n-1)%messages.length];
+});
+
+const excuses=[
+"Ben bağırmıyorum, sesim geniş alana yayılıyor.",
+"Bayramiç rüzgârı beni böyle konuşturuyor.",
+"Heyecan yaptım, bir daha olmaz. Belki.",
+"Sesim kendi kendine yükseliyor.",
+"Sadece ortamın akustiğini test ediyorum.",
+"Beni duymuyorsanız biraz daha yükselteyim mi? ŞAKA!"
+];
+
+document.getElementById("excuseBtn").addEventListener("click",()=>{
+ document.getElementById("excuse").textContent=
+ excuses[Math.floor(Math.random()*excuses.length)];
+});
+
+const volume=document.getElementById("volume");
+
+volume.addEventListener("input",()=>{
+ const v=Number(volume.value);
+ document.getElementById("meterFill").style.width=v+"%";
+ let label=v<20?"Mükemmel! Fısıltı seviyesinde.":
+ v<50?"Gayet iyi, Bayram sakin.":
+ v<75?"Bir tık kısalım mı?":
+ "Biraz fazla coşkulu!";
+
+ document.getElementById("volumeLabel").textContent=
+ "Ses seviyesi: "+v+" / 100 — "+label;
+});
+
+const missions=[
+"Bir dakika sakin kal.",
+"Birine güzel bir şey söyle.",
+"Bugün bir kez fısıldayarak konuş.",
+"ŞŞŞT işareti yap ve gülümse.",
+"Bayramiç’e huzur dağıt."
+];
+
+document.getElementById("missionBtn").addEventListener("click",()=>{
+ const m=missions[Math.floor(Math.random()*missions.length)];
+ document.getElementById("mission").textContent=m;
+ document.getElementById("missionText").textContent=
+ "Yeni görev hazır. Başarılar Bayram! 🏆";
+});
+
+let remaining=30, interval=null;
+const timerEl=document.getElementById("timer");
+const timerBtn=document.getElementById("timerBtn");
+const timerMessage=document.getElementById("timerMessage");
+
+timerBtn.addEventListener("click",()=>{
+ if(interval){
+  clearInterval(interval);
+  interval=null;
+  timerBtn.textContent="TEKRAR BAŞLAT ▶";
+  timerMessage.textContent="Deneme durduruldu. Tekrar deneyebilirsin.";
+  return;
+ }
+
+ if(remaining===0)remaining=30;
+
+ timerBtn.textContent="DURDUR ■";
+ timerMessage.textContent="Şşşşt... sessizlik devam ediyor!";
+
+ interval=setInterval(()=>{
+  remaining--;
+  timerEl.textContent=remaining;
+
+  if(remaining<=0){
+   clearInterval(interval);
+   interval=null;
+   timerBtn.textContent="YENİDEN DENE ↻";
+   timerMessage.textContent="🎉 Tebrikler! 30 saniyelik huzur sağlandı.";
+   remaining=30;
+  }
+ },1000);
+});
+</script>
+</body>
+</html>
